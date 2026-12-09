@@ -6,6 +6,13 @@ The server sends each screen as JSON and the website draws it. Three parts:
 - **[json-render](https://github.com/vercel-labs/json-render)** (Vercel) turns the JSON into React components.
 - **Hono** is the BFF: the small API server that builds the JSON.
 
+## Documents
+
+- [Technical overview](docs/technical.md): stack, architecture, routes, the JSON format and limits.
+- [Learn the code](docs/learn.md): a guided walk through server-driven UI, json-render, Hono and
+  Next.js, with small changes to try.
+- [Diagrams](docs/diagrams/README.md): Mermaid files, which also open in Lucidchart.
+
 ## Run it
 
 With Docker:

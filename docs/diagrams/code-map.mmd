@@ -1,0 +1,30 @@
+flowchart LR
+  subgraph site ["Next.js: app and components"]
+    route["app/[[...path]]/page.tsx<br/>every page"]
+    fetch["lib/bff-server.ts<br/>asks the BFF"]
+    screenpage["screen-page.tsx"]
+    play["playground.tsx<br/>/playground"]
+    editor["json-editor.tsx"]
+    hints["lib/hints.ts<br/>help and suggestions"]
+    view["screen-view.tsx<br/>Renderer and actions"]
+    registry["registry.tsx<br/>React component per type"]
+    bffts["lib/bff.ts<br/>browser calls"]
+    route --> fetch
+    route --> screenpage --> view
+    play --> editor --> hints
+    play --> view
+    view --> registry
+    view --> bffts
+  end
+  subgraph shared ["lib: shared"]
+    check["check.ts<br/>finds mistakes"]
+    catalog["catalog.ts<br/>allowed components and actions"]
+    check --> catalog
+  end
+  subgraph server ["Hono BFF: bff"]
+    serverts["server.ts<br/>port 4100"] --> app["app.ts<br/>routes"] --> screens["screens.ts<br/>builds the JSON"]
+  end
+  play --> check
+  hints --> catalog
+  registry --> catalog
+  screens --> catalog

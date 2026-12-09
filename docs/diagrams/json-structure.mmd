@@ -1,0 +1,9 @@
+flowchart TD
+  screen["Screen JSON<br/>root: page"]
+  screen --> page
+  page["page<br/>type: Stack, props: gap lg"]
+  page --> heading["heading<br/>type: Heading<br/>props: text All offers"]
+  page --> offers["offers<br/>type: Grid"]
+  page --> more["more<br/>type: Button<br/>on.press: callBff offers.more"]
+  offers --> coffee["coffee<br/>type: OfferCard<br/>on.press: navigate /offers/coffee"]
+  offers --> books["books<br/>type: OfferCard<br/>on.press: navigate /offers/books"]

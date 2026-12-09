@@ -1,0 +1,16 @@
+sequenceDiagram
+  autonumber
+  participant U as Person
+  participant R as json-render in the browser
+  participant V as ScreenView handlers
+  participant N as Next.js /api rewrite
+  participant H as Hono BFF
+  U->>R: presses "Show more offers"
+  R->>R: emit("press") finds on.press in the JSON
+  R->>V: callBff with params name offers.more
+  V->>V: checks the params with Zod
+  V->>N: POST /api/actions/offers.more
+  N->>H: POST /actions/offers.more
+  H-->>V: reply with a new screen and maybe a message
+  V->>R: new screen JSON
+  R-->>U: the page shows four offers

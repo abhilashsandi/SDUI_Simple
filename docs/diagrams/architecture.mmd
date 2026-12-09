@@ -1,0 +1,17 @@
+flowchart LR
+  user(["Person in a browser"])
+  subgraph docker ["Docker Compose: one image, two containers"]
+    subgraph web ["web container, port 3100"]
+      next["Next.js server<br/>renders pages on the server"]
+      rewrite["/api/... rewrite<br/>passes browser calls on"]
+    end
+    subgraph bff ["bff container, port 4100"]
+      hono["Hono BFF<br/>builds screen JSON"]
+      data[("In-memory data<br/>offers and member")]
+    end
+  end
+  user -- "1. opens a page" --> next
+  next -- "2. GET /screens/name" --> hono
+  user -- "3. presses a button: POST /api/actions/name" --> rewrite
+  rewrite -- "POST /actions/name" --> hono
+  hono --> data

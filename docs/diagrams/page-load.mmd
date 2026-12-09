@@ -1,0 +1,11 @@
+sequenceDiagram
+  autonumber
+  participant B as Browser
+  participant N as Next.js server
+  participant H as Hono BFF
+  B->>N: GET /offers
+  N->>H: GET /screens/offers
+  H-->>N: screen JSON (root, elements)
+  N->>N: json-render turns the JSON into React and HTML
+  N-->>B: finished HTML and the screen JSON
+  B->>B: React takes over the HTML so buttons work
