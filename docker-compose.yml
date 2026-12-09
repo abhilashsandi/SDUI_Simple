@@ -1,0 +1,24 @@
+name: sdui-simple
+
+services:
+  bff:
+    build: .
+    image: sdui-simple
+    command: node bff/server.ts
+    environment:
+      BFF_HOST: 0.0.0.0
+    ports:
+      - 127.0.0.1:4100:4100
+    healthcheck:
+      test: wget -qO /dev/null http://127.0.0.1:4100/screens/home
+      interval: 5s
+      start_period: 20s
+
+  web:
+    image: sdui-simple
+    command: node node_modules/next/dist/bin/next start -p 3100
+    ports:
+      - 127.0.0.1:3100:3100
+    depends_on:
+      bff:
+        condition: service_healthy
